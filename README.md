@@ -1,21 +1,87 @@
 # Semáforo inteligente com ESP32
 
-Protótipo acadêmico de um **sistema de semáforo inteligente em vias escolares com fluxo adaptativo**, desenvolvido em **C++ na Arduino IDE**, para a placa **ESP32 Dev Module**.
+**Controle adaptativo de tráfego e prioridade para pedestres em vias escolares.**
 
-O firmware controla duas vias de veículos e duas travessias de pedestres. Dois sensores de distância VL53L0X ajustam a duração do verde, e um relógio DS1302 identifica os horários escolares. A comunicação Wi-Fi permite enviar informações para um backend HTTP.
+Projeto acadêmico desenvolvido em **C++ na Arduino IDE**, para a placa **ESP32 Dev Module**, na disciplina de Fundamentos de Circuitos e Sistemas Controlados da **ECT/UFRN**.
 
-O código foi transcrito do **Apêndice A, páginas 30 a 46, do relatório final de Fundamentos de Circuitos e Sistemas Controlados (FCSC), ECT/UFRN, 2026**. A lógica e a pinagem do protótipo foram preservadas. Trata-se de uma maquete acadêmica, sem validação para controle de trânsito real.
+[Conheça o sistema](#como-o-sistema-funciona) · [Veja a simulação](#simulação-no-wokwi) · [Abra na Arduino IDE](#abrir-na-arduino-ide) · [Conheça a equipe](#equipe-e-contexto-acadêmico)
 
-## Funcionalidades
+<p align="center">
+  <img src="docs/imagens/maquete.jpg" alt="Foto da maquete construída pela equipe, com cruzamento, escola, faixas de pedestres e semáforos" width="520">
+</p>
 
-- Alternância entre verde e amarelo das duas vias, mantendo a via oposta no vermelho.
-- Solicitações de travessia por botões, com registro por interrupções.
-- Travessia de pedestres com os dois semáforos de veículos no vermelho.
-- Buzzer de 1 kHz durante o primeiro segundo da travessia solicitada.
-- Dois sensores ToF VL53L0X compartilhando o barramento I²C, com endereços individuais configurados por XSHUT.
-- Modo escolar com relógio RTC DS1302 e prioridade para pedidos de pedestres.
-- Monitoramento pelo Serial Monitor a 115200 baud.
-- Envio opcional de estados e leituras por HTTP POST, com intervalo configurado de 500 ms.
+<p align="center"><em>Maquete construída pela equipe — Figura 5 do relatório, página 23.</em></p>
+
+## A proposta
+
+Próximo a uma escola, a demanda de veículos e pedestres muda ao longo do dia. Este protótipo explora uma forma de adaptar a duração do sinal verde a leituras de distância e de antecipar o atendimento de pedidos de travessia nos horários escolares.
+
+O ESP32 controla duas vias e duas travessias. Os sensores **VL53L0X** fornecem as distâncias, o relógio **DS1302** identifica os períodos programados e as botoeiras registram os pedidos dos pedestres. O envio opcional por Wi-Fi permite acompanhar informações em um painel web.
+
+O código está em [`SemaforoInteligenteESP32.ino`](SemaforoInteligenteESP32/SemaforoInteligenteESP32.ino), transcrito do **Apêndice A, páginas 30 a 46, do relatório final FCSC (2026)**. A lógica e a pinagem foram preservadas, com as adaptações da publicação descritas em [Transcrição e ajustes](docs/TRANSCRICAO.md). Trata-se de uma maquete acadêmica, sem validação para controle de trânsito real.
+
+## Como o sistema funciona
+
+| Parte do sistema | Papel no protótipo |
+| --- | --- |
+| **ESP32** | Executa a máquina de estados e aciona os sinais. |
+| **Dois sensores ToF VL53L0X** | Medem distâncias e permitem alterar o tempo de verde de cada via. |
+| **RTC DS1302** | Informa o horário para o modo escolar. |
+| **Botões de pedestres** | Registram solicitações de travessia por interrupções. |
+| **LEDs e buzzer** | Representam os semáforos de veículos e pedestres e o aviso sonoro. |
+| **Wi-Fi e HTTP POST** | Enviam leituras e estados para um backend, quando configurado. |
+
+![Diagrama de blocos com sensores e relógio ligados ao ESP32 e saídas para sinais, buzzer e sistema IoT](docs/imagens/diagrama-blocos.png)
+
+*Arquitetura apresentada no relatório — Figura 4, página 16. O firmware publicado envia telemetria; o recebimento de comandos remotos aparece como possibilidade futura no código.*
+
+O funcionamento alterna o verde entre as duas vias, passa pelo amarelo e atende solicitações de pedestres com os dois sinais de veículos no vermelho. A travessia dura cinco segundos, com buzzer de 1 kHz no primeiro segundo. No modo escolar, pedidos podem antecipar o encerramento do verde após o tempo mínimo configurado.
+
+## Simulação no Wokwi
+
+Antes da montagem física, a equipe utilizou uma simulação para analisar a alternância dos sinais, os pedidos de pedestres, o buzzer e a lógica temporal.
+
+![Circuito da simulação no Wokwi com ESP32, LEDs, botões, sensores ultrassônicos, buzzer e módulo RTC](docs/imagens/simulacao-wokwi.png)
+
+*Simulação apresentada no relatório — Figura 6, página 24.*
+
+Na imagem do Wokwi, os sensores de distância são **ultrassônicos**, usados como substitutos para a análise da lógica, e o módulo RTC exibido é um **DS1307**. O firmware deste repositório corresponde à montagem física descrita no apêndice: **VL53L0X e DS1302**. Portanto, a imagem documenta a etapa de simulação e não é um esquema de ligação diretamente intercambiável com este sketch. O projeto executável do Wokwi não acompanha os arquivos.
+
+## Monitoramento remoto
+
+O relatório apresenta um painel para acompanhar os sinais, leituras das vias e pedidos de pedestres, além de indicar ausência de comunicação do módulo.
+
+<p align="center">
+  <img src="docs/imagens/painel-monitoramento.png" alt="Interface de monitoramento com estados das duas vias, solicitação de pedestres e aviso de ausência de resposta do módulo" width="740">
+</p>
+
+*Interface do projeto — Figura 1, página 12 do relatório.*
+
+Este repositório contém o **firmware do ESP32**. O backend e a interface web exibidos acima são apresentados como parte do contexto do trabalho e não estão incluídos. A captura registra uma tela do relatório; não é uma consulta ao estado atual de um dispositivo.
+
+## Sensores e travessia
+
+As figuras a seguir ilustram os conceitos utilizados no trabalho. A foto da maquete e a captura da simulação estão nas seções anteriores.
+
+<details>
+<summary><strong>Ver a ilustração dos sensores de distância</strong></summary>
+
+![Ilustração do relatório comparando a posição do sensor de distância em situações de menor e maior ocupação da via](docs/imagens/sensor-tof.png)
+
+*Figura 2, página 14 do relatório. No código, a leitura é uma distância em centímetros: valores menores que 10 cm acrescentam tempo ao verde. Ela não representa uma contagem exata de veículos nem uma fila calibrada em metros.*
+
+</details>
+
+<details>
+<summary><strong>Ver a ilustração da solicitação de travessia</strong></summary>
+
+![Ilustração da solicitação pelo botão, da liberação do sinal de pedestres e do aviso sonoro](docs/imagens/travessia-pedestres.png)
+
+*Figura 3, página 16 do relatório. O botão registra o pedido, e a máquina de estados aguarda a transição da fase de veículos antes de liberar a travessia solicitada.*
+
+</details>
+
+Todas as seis imagens foram extraídas do próprio relatório, sem gerar novas figuras. A atribuição indicada nele é **“Elaborado pelos autores (2026)”**. Os arquivos originais e a correspondência com figuras e páginas estão em [`docs/imagens/`](docs/imagens/) e no [registro de origem](docs/imagens/origem.json).
 
 ## Abrir na Arduino IDE
 
@@ -115,6 +181,7 @@ SemaforoInteligenteESP32/
   config.example.h             # Configuração pública sem credenciais
 docs/
   TRANSCRICAO.md               # Origem, ajustes e limitações preservadas
+  imagens/                     # Figuras originais extraídas do relatório
 .github/workflows/
   compile.yml                  # Compilação para ESP32 no GitHub Actions
 ```

@@ -1,0 +1,56 @@
+[
+  {
+    "arquivo": "painel-monitoramento.png",
+    "figura": 1,
+    "pagina_pdf": 12,
+    "dimensoes": [
+      985,
+      851
+    ]
+  },
+  {
+    "arquivo": "sensor-tof.png",
+    "figura": 2,
+    "pagina_pdf": 14,
+    "dimensoes": [
+      1519,
+      1036
+    ]
+  },
+  {
+    "arquivo": "travessia-pedestres.png",
+    "figura": 3,
+    "pagina_pdf": 16,
+    "dimensoes": [
+      1536,
+      1024
+    ]
+  },
+  {
+    "arquivo": "diagrama-blocos.png",
+    "figura": 4,
+    "pagina_pdf": 16,
+    "dimensoes": [
+      1536,
+      1024
+    ]
+  },
+  {
+    "arquivo": "maquete.jpg",
+    "figura": 5,
+    "pagina_pdf": 23,
+    "dimensoes": [
+      1832,
+      2048
+    ]
+  },
+  {
+    "arquivo": "simulacao-wokwi.png",
+    "figura": 6,
+    "pagina_pdf": 24,
+    "dimensoes": [
+      1366,
+      768
+    ]
+  }
+]

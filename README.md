@@ -22,7 +22,7 @@ O código foi transcrito do **Apêndice A, páginas 30 a 46, do relatório final
 1. Baixe o repositório por **Code → Download ZIP** e extraia os arquivos.
 2. Abra `SemaforoInteligenteESP32/SemaforoInteligenteESP32.ino` na Arduino IDE. Mantenha o arquivo dentro da pasta de mesmo nome.
 3. No Gerenciador de Placas, instale **esp32 by Espressif Systems** e selecione **ESP32 Dev Module**, correspondente à placa do relatório. A configuração de compilação deste repositório usa o core **3.3.0**.
-4. No Gerenciador de Bibliotecas, instale **Adafruit VL53L0X** e **Rtc by Makuna**, aceitando as dependências solicitadas. `ThreeWire.h` e `RtcDS1302.h` fazem parte da biblioteca Rtc by Makuna. `Wire`, `WiFi`, `HTTPClient` e `WiFiClientSecure` são fornecidas pelo core ESP32.
+4. No Gerenciador de Bibliotecas, instale **Adafruit_VL53L0X** (1.2.5) e **Rtc by Makuna** (2.5.0), aceitando as dependências solicitadas. `ThreeWire.h` e `RtcDS1302.h` fazem parte da biblioteca Rtc by Makuna. `Wire`, `WiFi`, `HTTPClient` e `WiFiClientSecure` são fornecidas pelo core ESP32.
 5. Selecione a porta da placa, clique em **Verificar** e depois em **Carregar**.
 6. Abra o **Monitor Serial** a **115200 baud** para acompanhar sensores, relógio e estados.
 
@@ -121,7 +121,7 @@ docs/
 
 ## Verificação
 
-O fluxo de compilação usa Arduino CLI, core `esp32:esp32@3.3.0` e as bibliotecas VL53L0X e Rtc. O resultado de cada compilação fica na aba **Actions**. Compilar não substitui testar o circuito, os sensores e o comportamento temporal no ESP32 físico.
+O fluxo de compilação usa Arduino CLI, core `esp32:esp32@3.3.0`, Adafruit_VL53L0X 1.2.5 e Rtc by Makuna 2.5.0. O resultado de cada compilação fica na aba **Actions**. Compilar não substitui testar o circuito, os sensores e o comportamento temporal no ESP32 físico.
 
 ## Equipe e contexto acadêmico
 

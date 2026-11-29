@@ -22,7 +22,7 @@ jobs:
           arduino-cli core install esp32:esp32@3.3.0
       - name: Instalar bibliotecas
         run: |
-          arduino-cli lib install "Adafruit VL53L0X"
-          arduino-cli lib install "Rtc by Makuna"
+          arduino-cli lib install "Adafruit_VL53L0X@1.2.5"
+          arduino-cli lib install "Rtc by Makuna@2.5.0"
       - name: Verificar sketch para ESP32 Dev Module
         run: arduino-cli compile --fqbn esp32:esp32:esp32 --warnings all SemaforoInteligenteESP32

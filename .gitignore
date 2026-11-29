@@ -1,0 +1,16 @@
+# Credenciais e configuracao pessoal
+**/config.h
+.env
+.env.*
+!.env.example
+
+# Saidas da IDE e compilacao
+build/
+*.bin
+*.elf
+*.map
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

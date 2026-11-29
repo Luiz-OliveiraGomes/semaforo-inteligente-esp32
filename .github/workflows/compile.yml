@@ -1,0 +1,28 @@
+name: Compilar firmware ESP32
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Instalar plataforma ESP32
+        run: |
+          arduino-cli config init
+          arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32@3.3.0
+      - name: Instalar bibliotecas
+        run: |
+          arduino-cli lib install "Adafruit VL53L0X"
+          arduino-cli lib install "Rtc by Makuna"
+      - name: Verificar sketch para ESP32 Dev Module
+        run: arduino-cli compile --fqbn esp32:esp32:esp32 --warnings all SemaforoInteligenteESP32
